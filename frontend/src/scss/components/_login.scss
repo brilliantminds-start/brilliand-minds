@@ -1,4 +1,5 @@
 .login-page {
+  /* Colores del logo */
   --brand-orange: #ff8707;
   --brand-orange-light: #ffaa50;
   --brand-blue: #00aee8;
@@ -314,4 +315,28 @@
     -webkit-text-fill-color: #23282c !important;
     transition: background-color 5000s ease-in-out 0s;
   }
+}
+
+/* Botón "Preinscribirme ahora" resaltado */
+.login-feature__link .login-feature__btn,
+.login-feature__link .login-feature__btn.btn.active {
+  background: linear-gradient(135deg, #ffffff 0%, #fff4e6 100%) !important;
+  color: #9a3f06 !important;
+  border: 2px solid #ffffff !important;
+  font-weight: 800;
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.35),
+    0 16px 30px rgba(124, 45, 18, 0.45) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-feature__link .login-feature__btn:hover,
+.login-feature__link .login-feature__btn:focus-visible {
+  background: #111827 !important;
+  color: #ffffff !important;
+  border-color: #111827 !important;
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.5),
+    0 22px 36px rgba(124, 45, 18, 0.5) !important;
 }

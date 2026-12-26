@@ -95,7 +95,7 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at top left, rgba(0, 174, 232, 0.28), transparent 30%),
+    radial-gradient(circle at top left, rgba(255, 135, 7, 0.28), transparent 30%),
     linear-gradient(180deg, #ffffff 0%, #fff8f0 100%);
   border-bottom: 1px solid rgba(0, 174, 232, 0.35);
 }
@@ -106,7 +106,7 @@
   inset: 0 auto auto 0;
   width: 32rem;
   height: 32rem;
-  background: rgba(0, 174, 232, 0.12);
+  background: linear-gradient(135deg, rgba(255, 135, 7, 0.26), rgba(255, 170, 80, 0.08));
   border-radius: 50%;
   transform: translate(-30%, -20%);
 }
@@ -201,7 +201,7 @@
   width: min(100%, 34rem);
   min-height: 28rem;
   padding: 2rem;
-  border: 1px solid rgba(0, 174, 232, 0.5);
+  border: 1px solid rgba(255, 135, 7, 0.35);
   border-radius: 2rem;
   background:
     radial-gradient(circle at top, rgba(255, 244, 230, 0.95), rgba(255, 255, 255, 0.8) 60%, rgba(255, 244, 230, 0.7) 100%);
@@ -215,7 +215,7 @@
   content: "";
   position: absolute;
   border-radius: 50%;
-  background: rgba(0, 174, 232, 0.18);
+  background: linear-gradient(135deg, rgba(255, 135, 7, 0.28), rgba(255, 170, 80, 0.1));
 }
 
 .home-robot-stage::before {
@@ -352,4 +352,77 @@
   .home-cta {
     width: 100%;
   }
+}
+
+/* Degradados generales */
+.home-header {
+  background: linear-gradient(90deg, rgba(255, 244, 230, 0.94), rgba(255, 255, 255, 0.9) 50%, rgba(230, 247, 253, 0.94));
+  border-bottom-color: rgba(255, 135, 7, 0.25);
+}
+
+.home-login {
+  background: linear-gradient(135deg, #e6f7fd, #cdeffb);
+}
+
+.home-login:hover,
+.home-login:focus {
+  background: linear-gradient(135deg, #0087bd, #005f85);
+}
+
+.home-courses {
+  background: linear-gradient(180deg, #ffffff 0%, #fff4e6 45%, #ffffff 100%);
+}
+
+/* Tarjetas en naranja transparente */
+.home-courses .card {
+  background: linear-gradient(160deg, rgba(255, 135, 7, 0.16), rgba(255, 170, 80, 0.07)) !important;
+  border: 1px solid rgba(255, 135, 7, 0.28) !important;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(180, 83, 9, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-courses .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 32px rgba(180, 83, 9, 0.18);
+}
+
+.home-courses .card-body {
+  background: transparent !important;
+}
+
+/* Etiquetas y botones de las tarjetas */
+.home-courses .card :is(.bg-primary, .btn-primary) {
+  background: linear-gradient(135deg, #ff8707, #ffaa50) !important;
+  border: none;
+  color: #111827 !important;
+}
+
+.home-courses .card :is(.bg-success, .btn-success) {
+  background: linear-gradient(135deg, #15803d, #166534) !important;
+  border: none;
+}
+
+.home-courses .card :is(.bg-info, .btn-info) {
+  background: linear-gradient(135deg, #0087bd, #005f85) !important;
+  border: none;
+  color: #ffffff !important;
+}
+
+.home-courses .card :is(.bg-dark, .btn-dark) {
+  background: linear-gradient(135deg, #374151, #111827) !important;
+  border: none;
+}
+
+.home-courses .card :is(.bg-warning, .btn-warning) {
+  background: linear-gradient(135deg, #ffd08a, #ffaa50) !important;
+  border: none;
+  color: #111827 !important;
+}
+
+.home-courses .card :is(.bg-danger, .btn-danger) {
+  background: linear-gradient(135deg, #c53030, #9b2c2c) !important;
+  border: none;
+  color: #ffffff !important;
 }

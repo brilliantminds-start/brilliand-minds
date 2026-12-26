@@ -127,7 +127,7 @@ const Login = () => {
                       especializados y un espacio pensado para alcanzar tus metas.
                     </p>
                     <Link to="/register" className="login-feature__link">
-                      <CButton className="login-feature__btn" active tabIndex={-1}>
+                      <CButton className="login-feature__btn" active tabIndex={-1} style={{color: 'red'}}>
                         Preinscribirme ahora
                       </CButton>
                     </Link>

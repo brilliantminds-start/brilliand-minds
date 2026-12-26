@@ -64,6 +64,33 @@ const estiloBadge = {
   whiteSpace: 'nowrap',
 }
 
+const plural = (n, singular, varios) => `${n} ${n === 1 ? singular : varios}`
+
+const formatearDuracion = (duracion) => {
+  if (!duracion || typeof duracion !== 'object') return 'Duración por confirmar'
+
+  const { years = 0, months = 0, weeks = 0, days = 0, hours = 0 } = duracion
+  const totalDias = years * 365 + months * 30 + weeks * 7 + days
+
+  if (totalDias === 0) {
+    return hours ? plural(hours, 'hora', 'horas') : 'Duración por confirmar'
+  }
+
+  if (totalDias < 7) return plural(totalDias, 'día', 'días')
+
+  if (totalDias < 30) {
+    const semanas = Math.floor(totalDias / 7)
+    const resto = totalDias % 7
+    const texto = plural(semanas, 'semana', 'semanas')
+    return resto ? `${texto} y ${plural(resto, 'día', 'días')}` : texto
+  }
+
+  const meses = Math.floor(totalDias / 30)
+  const semanas = Math.floor((totalDias % 30) / 7)
+  const texto = plural(meses, 'mes', 'meses')
+  return semanas ? `${texto} y ${plural(semanas, 'semana', 'semanas')}` : texto
+}
+
 const CursosDisponibles = ({ cursos, loading, error }) => {
   const navigate = useNavigate()
 
@@ -82,17 +109,6 @@ const CursosDisponibles = ({ cursos, loading, error }) => {
   return (
     <CRow className="g-4">
       {ordenarCursos(cursos).map((curso) => {
-        const unidad =
-          curso.duracion && typeof curso.duracion === 'object'
-            ? Object.keys(curso.duracion)[0]
-            : null
-        const valor = unidad ? curso.duracion[unidad] : null
-        const unidades = {
-          days: 'días',
-          hours: 'horas',
-          months: 'meses',
-          weeks: 'semanas',
-        }
         const estado = obtenerEstadoCurso(curso)
 
         return (
@@ -144,9 +160,7 @@ const CursosDisponibles = ({ cursos, loading, error }) => {
 
                 <div className="d-flex gap-2 mb-2">
                   <CBadge color="primary" style={estiloBadge}>
-                    {unidad && valor
-                      ? `${valor} ${unidades[unidad] || unidad}`
-                      : 'Duración por confirmar'}
+                    {formatearDuracion(curso.duracion)}
                   </CBadge>
                   <CBadge color="success" style={estiloBadge}>
                     Bs. {curso.costo ?? 'Por confirmar'}

@@ -162,9 +162,6 @@ const CursosDisponibles = ({ cursos, loading, error }) => {
                   <CBadge color="primary" style={estiloBadge}>
                     {formatearDuracion(curso.duracion)}
                   </CBadge>
-                  <CBadge color="success" style={estiloBadge}>
-                    Bs. {curso.costo ?? 'Por confirmar'}
-                  </CBadge>
                 </div>
 
                 <div className="d-flex gap-2 mb-3">
